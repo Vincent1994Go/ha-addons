@@ -23,5 +23,5 @@ echo "[oh-my-sage] allowed hosts: ${MCP_ALLOWED_HOSTS}"
 echo "[oh-my-sage] state dir: ${OH_MY_SAGE_STATE_DIR}"
 echo "[oh-my-sage] starting MCP server on 0.0.0.0:3790/mcp"
 
-cd /app
+# oh-my-sage-mcp 为全局安装的 CLI，不依赖特定工作目录。
 exec oh-my-sage-mcp --http

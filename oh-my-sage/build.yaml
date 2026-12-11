@@ -1,5 +1,10 @@
 # HAOS 上由 Supervisor 按架构构建；node:22-alpine 自带 Node 22 运行时，
-# 与上游 Dockerfile 的运行阶段一致。npm 包已含编译产物，无需在加载项里编译 TypeScript。
+# 与上游 Dockerfile 的运行阶段一致。Node 22 官方镜像覆盖 amd64/arm64v8/
+# arm32v7(armv7)/arm32v6(armhf) 四种架构。
+# Dockerfile 另有 apk 兜底：若镜像里没有 npm 则自动安装，避免 Supervisor
+# 因架构不匹配回退到不带 Node 的默认 base 时构建失败。
 build_from:
   amd64: node:22-alpine
   aarch64: node:22-alpine
+  armv7: node:22-alpine
+  armhf: node:22-alpine

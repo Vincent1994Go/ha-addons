@@ -6,6 +6,8 @@ url: "https://github.com/allocnode/oh-my-sage"
 arch:
   - amd64
   - aarch64
+  - armv7
+  - armhf
 startup: services
 boot: auto
 init: false
