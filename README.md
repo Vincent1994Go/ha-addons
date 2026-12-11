@@ -17,7 +17,7 @@ This repository contains Home Assistant Add-ons maintained by Vincent1994Go.
 4. Select `Repositories`.
 5. Add this repository URL:
 
-   `https://github.com/Vincent1994Go/ha-addons`
+   `https://gitcode.com/a6757180/ha-addons`
 
 ## Add-on source
 
