@@ -21,7 +21,7 @@
 | Web 播放器 | `http://<HA-IP>:9527/` |
 | 管理后台 | `http://<HA-IP>:9527/admin` |
 | LX Music 同步（用户路径模式） | `http://<HA-IP>:9527/<用户名>` |
-| Subsonic 服务 | `http://<HA-IP>:9527/rest` |
+| Subsonic 服务 | `http://<HA-IP>:9527/rest`（客户端若会自动拼接 `/rest`，填 `http://<HA-IP>:9527`） |
 
 - 管理后台默认密码：`123456`，**安装后请立即在插件配置中修改**
 - 首次使用请到「用户管理」中为 LX Music 客户端创建同步账号
@@ -88,7 +88,27 @@
 | `subsonic_quality_enabled` | 按优先级主动选择最优可用音质 | `true` |
 | `subsonic_quality_priority` | 音质优先级，从高到低，英文逗号分隔 | `flac,320k,128k` |
 | `subsonic_cache_on_play` | 播放时把歌曲写入服务器缓存目录 | `false` |
-| `subsonic_play_cache_first` | 播放时优先直接串流本地缓存/下载文件 | `true` |
+| `subsonic_play_cache_first` | 播放时优先直接串流本地缓存/下载文件（上游 2.1.4 起默认关闭） | `false` |
+
+#### 用箭头音乐连接
+
+[箭头音乐](https://www.amcfy.com/docs/connect-server.html) 的 Subsonic 客户端会自行拼接 `/rest`，因此**地址不要带 `/rest`**：
+
+1. 先在插件配置的 `users` 中新增一个用户（或到管理后台「用户管理」创建），Subsonic 认证使用的是这里的用户，**管理员密码不能用于 Subsonic**
+2. 箭头音乐「设置 → 服务器 → 添加服务器」，类型选 **Subsonic**
+3. 服务器地址填 `http://<HA-IP>:9527`
+4. 认证方式选「用户名 + 密码」，填入第 1 步创建的账号
+5. 点「测试连接」
+
+连接前可先用浏览器验证服务是否正常（把用户名密码换成自己的）：
+
+```
+http://<HA-IP>:9527/rest/ping?u=<用户名>&p=<密码>&v=1.16.1&c=amcfy&f=json
+```
+
+返回 `"status":"ok"` 即代表地址与账号都正确；返回 `code 40` 说明用户名或密码不对，通常是还没创建用户。
+
+> 若 `users` 选项留空，用户只在管理后台维护；一旦在选项里填了用户，启动时会以选项内容整体覆盖用户列表。
 
 ### WebDAV 备份
 

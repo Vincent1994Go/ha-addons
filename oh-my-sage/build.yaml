@@ -1,0 +1,5 @@
+# HAOS 上由 Supervisor 按架构构建；node:22-alpine 自带 Node 22 运行时，
+# 与上游 Dockerfile 的运行阶段一致。npm 包已含编译产物，无需在加载项里编译 TypeScript。
+build_from:
+  amd64: node:22-alpine
+  aarch64: node:22-alpine

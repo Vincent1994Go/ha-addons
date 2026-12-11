@@ -1,0 +1,31 @@
+name: "oh-my-sage MCP"
+version: "0.1.7"
+slug: "oh-my-sage-mcp"
+description: "米家中枢网关 MCP Server（Streamable HTTP），供 AI Agent 用自然语言创建和修改自动化"
+url: "https://github.com/allocnode/oh-my-sage"
+arch:
+  - amd64
+  - aarch64
+startup: services
+boot: auto
+init: false
+hassio_role: default
+ports:
+  3790/tcp: 3790
+ports_description:
+  3790/tcp: "MCP Streamable HTTP 端点，客户端访问 http://<HA主机IP>:<宿主端口>/mcp"
+options:
+  gateway_url: "http://192.168.1.5"
+  auth_token: ""
+  allowed_hosts: "homeassistant.local,homeassistant"
+  session_ttl_minutes: 30
+schema:
+  gateway_url: str?
+  auth_token: str?
+  allowed_hosts: str?
+  session_ttl_minutes: int
+map:
+  - data:rw
+environment:
+  TZ: Asia/Shanghai
+restart: unless-stopped

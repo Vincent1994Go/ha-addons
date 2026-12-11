@@ -9,6 +9,7 @@ This repository contains Home Assistant Add-ons maintained by Vincent1994Go.
 - xianyu_super_butler (闲鱼超级管家)
 - xianyu_auto_reply (闲鱼自动回复)
 - lxserver (LX Music 同步服务端 + Web 播放器)
+- oh-my-sage MCP (米家中枢网关 MCP Server)
 
 ## Add this repository to Home Assistant
 
@@ -27,3 +28,4 @@ This repository contains Home Assistant Add-ons maintained by Vincent1994Go.
 - xianyu_super_butler: https://github.com/23Star/xianyu-super-butler
 - xianyu_auto_reply: https://github.com/zhinianboke/xianyu-auto-reply
 - lxserver: https://github.com/XCQ0607/lxserver
+- oh-my-sage: https://github.com/allocnode/oh-my-sage
