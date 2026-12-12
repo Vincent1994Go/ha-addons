@@ -17,7 +17,7 @@ ports:
 ports_description:
   3790/tcp: "MCP Streamable HTTP 端点，客户端访问 http://<HA主机IP>:<宿主端口>/mcp"
 options:
-  gateway_url: "http://192.168.1.5"
+  gateway_url: "http://192.168.31.1"
   auth_token: ""
   allowed_hosts: "homeassistant.local,homeassistant"
   session_ttl_minutes: 30
